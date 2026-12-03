@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if agendamento %}Editar{% else %}Novo{% endif %} Agendamento — SalãoApp Studio{% endblock title %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="bento-card p-4">
+            <h2 class="fw-bold mb-4">
+                {% if agendamento %}Editar Agendamento{% else %}Novo Agendamento{% endif %}
+            </h2>
+
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        {% if field.field.widget.input_type == 'checkbox' %}
+                            <div class="form-check">
+                                {{ field }}
+                                <label for="{{ field.id_for_label }}" class="form-check-label fw-semibold">
+                                    {{ field.label }}
+                                </label>
+                            </div>
+                        {% else %}
+                            <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+                                {{ field.label }}
+                            </label>
+                            {{ field }}
+                        {% endif %}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a href="{% url 'agendamentos:listar_agendamentos' %}" class="btn btn-outline-light px-4">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-primary px-4">
+                        Salvar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock body %}
