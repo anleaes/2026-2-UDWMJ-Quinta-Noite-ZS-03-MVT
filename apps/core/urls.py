@@ -26,4 +26,6 @@ urlpatterns = [
         auth_views.LogoutView.as_view(),
         name='logout'
     ),
+    path('cadastro/', views.cadastro_usuario, name='cadastro'),
+    path('cadastro/sucesso/', views.cadastro_sucesso, name='cadastro_sucesso'),
 ]
