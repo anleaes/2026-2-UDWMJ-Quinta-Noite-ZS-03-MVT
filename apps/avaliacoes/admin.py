@@ -1,32 +1,9 @@
-
 from django.contrib import admin
-from avaliacoes.models import EstacaoAtendimento
+from avaliacoes.models import Avaliacao
 
 
-@admin.register(EstacaoAtendimento)
-class EstacaoAtendimentoAdmin(admin.ModelAdmin):
-
-    # Informações exibidas na listagem.
-    list_display = (
-        'identificacao',
-        'numero_cadeira',
-        'ambiente',
-        'possui_lavatorio',
-        'higienizada',
-    )
-
-    # Filtros disponíveis no painel.
-    list_filter = (
-        'ambiente',
-        'possui_lavatorio',
-        'higienizada',
-    )
-
-    # Campos utilizados na pesquisa.
-    search_fields = (
-        'identificacao',
-        'ambiente',
-    )
-
-    # Ordenação dos registros.
-    ordering = ('identificacao',)
+@admin.register(Avaliacao)
+class AvaliacaoAdmin(admin.ModelAdmin):
+    list_display = ('id', 'cliente', 'profissional', 'procedimento', 'nota', 'data_avaliacao')
+    list_filter = ('nota', 'data_avaliacao')
+    search_fields = ('cliente__pessoa__nome', 'profissional__nome_artistico', 'comentario')
