@@ -1,78 +1,67 @@
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
 
-from django.shortcuts import render, redirect, get_object_or_404
-
-from avaliacoes.models import EstacaoAtendimento
-from avaliacoes.forms import EstacaoAtendimentoForm
+from avaliacoes.forms import AvaliacaoForm
+from avaliacoes.models import Avaliacao
 
 
-# Lista todas as estações cadastradas.
-def listar_estacoes(request):
-    estacoes = EstacaoAtendimento.objects.all()
-
+def listar_avaliacoes(request):
+    avaliacoes = Avaliacao.objects.select_related(
+        'cliente', 'profissional', 'procedimento'
+    ).all()
     return render(
         request,
-        'avaliacoes/listar_estacoes.html',
-        {'estacoes': estacoes}
+        'avaliacoes/listar_avaliacoes.html',
+        {'avaliacoes': avaliacoes},
     )
 
 
-# Cadastra uma nova estação.
-def criar_estacao(request):
+def criar_avaliacao(request):
     if request.method == 'POST':
-        form = EstacaoAtendimentoForm(
-            request.POST,
-            request.FILES
-        )
-
+        form = AvaliacaoForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('avaliacoes:listar_estacoes')
-
+            messages.success(request, 'Avaliação cadastrada com sucesso!')
+            return redirect('avaliacoes:listar_avaliacoes')
     else:
-        form = EstacaoAtendimentoForm()
+        form = AvaliacaoForm()
 
     return render(
         request,
-        'avaliacoes/form_estacao.html',
-        {'form': form, 'titulo': 'Cadastrar Estação'}
+        'avaliacoes/form_avaliacao.html',
+        {'form': form},
     )
 
 
-# Edita uma estação já cadastrada.
-def editar_estacao(request, id):
-    estacao = get_object_or_404(EstacaoAtendimento, pk=id)
+def editar_avaliacao(request, id):
+    avaliacao = get_object_or_404(Avaliacao, pk=id)
 
     if request.method == 'POST':
-        form = EstacaoAtendimentoForm(
-            request.POST,
-            request.FILES,
-            instance=estacao
-        )
-
+        form = AvaliacaoForm(request.POST, instance=avaliacao)
         if form.is_valid():
             form.save()
-            return redirect('avaliacoes:listar_estacoes')
-
+            messages.success(request, 'Avaliação atualizada com sucesso!')
+            return redirect('avaliacoes:listar_avaliacoes')
     else:
-        form = EstacaoAtendimentoForm(instance=estacao)
+        form = AvaliacaoForm(instance=avaliacao)
 
     return render(
         request,
-        'avaliacoes/form_estacao.html',
-        {'form': form, 'titulo': 'Editar Estação'}
+        'avaliacoes/form_avaliacao.html',
+        {'form': form, 'avaliacao': avaliacao},
     )
 
 
-# Exclui uma estação após confirmação.
-def excluir_estacao(request, id):
-    estacao = get_object_or_404(EstacaoAtendimento, pk=id)
+def excluir_avaliacao(request, id):
+    avaliacao = get_object_or_404(Avaliacao, pk=id)
 
     if request.method == 'POST':
-        estacao.delete()
-        return redirect('avaliacoes:listar_estacoes')
+        avaliacao.delete()
+        messages.success(request, 'Avaliação excluída com sucesso!')
+        return redirect('avaliacoes:listar_avaliacoes')
 
     return render(
         request,
         'avaliacoes/confirmar_exclusao.html',
-        {'estacao': estacao}
+        {'avaliacao': avaliacao},
     )
