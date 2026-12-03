@@ -9,9 +9,8 @@ from agendamentos.models import Agendamento
 # Lista todos os agendamentos cadastrados.
 def listar_agendamentos(request):
     agendamentos = Agendamento.objects.select_related(
-        'cliente', 'profissional', 'estacao'
+        'cliente', 'profissional'
     ).all()
-
     return render(
         request,
         'agendamentos/listar.html',
