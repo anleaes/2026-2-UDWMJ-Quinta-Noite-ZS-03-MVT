@@ -85,17 +85,17 @@
                     <span class="d-flex align-items-center gap-2"><i data-lucide="user-check" size="16"></i> 5. Pessoas</span>
                     <i data-lucide="arrow-right" size="15" class="text-muted"></i>
                 </a>
-                <a href="#" class="btn btn-outline-light disabled opacity-50 d-flex align-items-center justify-content-between px-3 py-2" aria-disabled="true">
+                <a href="{% url 'profissionais:list_profissionais' %}" class="btn btn-outline-light d-flex align-items-center justify-content-between px-3 py-2">
                     <span class="d-flex align-items-center gap-2"><i data-lucide="badge-check" size="16"></i> 6. Profissionais</span>
-                    <span class="badge bg-secondary">Em breve</span>
+                    <i data-lucide="arrow-right" size="15" class="text-muted"></i>
                 </a>
                 <a href="{% url 'clientes:list_clientes' %}" class="btn btn-outline-light d-flex align-items-center justify-content-between px-3 py-2">
                     <span class="d-flex align-items-center gap-2"><i data-lucide="user-round" size="16"></i> 7. Clientes</span>
                     <i data-lucide="arrow-right" size="15" class="text-muted"></i>
                 </a>
-                <a href="#" class="btn btn-outline-light disabled opacity-50 d-flex align-items-center justify-content-between px-3 py-2" aria-disabled="true">
+                <a href="{% url 'assinaturas:list_assinaturas' %}" class="btn btn-outline-light d-flex align-items-center justify-content-between px-3 py-2">
                     <span class="d-flex align-items-center gap-2"><i data-lucide="crown" size="16"></i> 8. Assinaturas</span>
-                    <span class="badge bg-secondary">Em breve</span>
+                    <i data-lucide="arrow-right" size="15" class="text-muted"></i>
                 </a>
             </div>
         </div>
@@ -111,9 +111,9 @@
                 </div>
             </div>
             <div class="d-grid gap-2 mt-3">
-                <a href="#" class="btn btn-outline-light disabled opacity-50 d-flex align-items-center justify-content-between px-3 py-2" aria-disabled="true">
+                <a href="{% url 'escalas:list_escalas' %}" class="btn btn-outline-light d-flex align-items-center justify-content-between px-3 py-2">
                     <span class="d-flex align-items-center gap-2"><i data-lucide="clock" size="16"></i> 9. Escalas</span>
-                    <span class="badge bg-secondary">Em breve</span>
+                    <i data-lucide="arrow-right" size="15" class="text-muted"></i>
                 </a>
                 <a href="{% url 'agendamentos:listar_agendamentos' %}" class="btn btn-outline-light d-flex align-items-center justify-content-between px-3 py-2">
                     <span class="d-flex align-items-center gap-2"><i data-lucide="calendar-check" size="16"></i> 10. Agendamentos</span>
