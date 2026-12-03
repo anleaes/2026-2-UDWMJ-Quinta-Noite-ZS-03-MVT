@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Assinaturas e Planos</h2>
+    <a href="{% url 'assinaturas:add_assinatura' %}" class="btn btn-primary">+ Nova Assinatura</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Plano</th>
+              <th>Valor</th>
+              <th>Periodicidade</th>
+              <th>Início</th>
+              <th>Renovação</th>
+              <th>Status</th>
+              <th class="text-end">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for assinatura in assinaturas %}
+            <tr>
+              <td>{{ assinatura.cliente }}</td>
+              <td>{{ assinatura.nome_plano }}</td>
+              <td>R$ {{ assinatura.valor|floatformat:2 }}</td>
+              <td>{{ assinatura.get_periodicidade_display }}</td>
+              <td>{{ assinatura.data_inicio|date:"d/m/Y" }}</td>
+              <td>{{ assinatura.data_renovacao|date:"d/m/Y"|default:"-" }}</td>
+              <td>
+                {% if assinatura.status == 'ATIVA' %}
+                  <span class="badge bg-success">Ativa</span>
+                {% elif assinatura.status == 'PAUSADA' %}
+                  <span class="badge bg-warning text-dark">Pausada</span>
+                {% elif assinatura.status == 'CANCELADA' %}
+                  <span class="badge bg-danger">Cancelada</span>
+                {% else %}
+                  <span class="badge bg-secondary">Expirada</span>
+                {% endif %}
+              </td>
+              <td class="text-end">
+                <a href="{% url 'assinaturas:edit_assinatura' assinatura.pk %}" class="btn btn-sm btn-outline-warning">Editar</a>
+                <form action="{% url 'assinaturas:delete_assinatura' assinatura.pk %}" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente excluir esta assinatura?');">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                </form>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="8" class="text-center py-4 text-muted">Nenhuma assinatura cadastrada.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
