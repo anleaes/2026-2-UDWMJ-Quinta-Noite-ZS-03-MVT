@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Profissionais — SalãoApp Studio{% endblock title %}
+
+{% block body %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4" data-aos="fade-down">
+    <div class="d-flex align-items-center gap-3">
+        <div class="icon-box">
+            <i data-lucide="badge-check"></i>
+        </div>
+        <div>
+            <h2 class="fw-bold mb-0">Profissionais</h2>
+            <small class="text-muted">Equipe cadastrada para atendimentos e agendamentos</small>
+        </div>
+    </div>
+
+    <a href="{% url 'profissionais:add_profissional' %}" class="btn btn-primary d-flex align-items-center gap-2">
+        <i data-lucide="plus" size="18"></i> Novo Profissional
+    </a>
+</div>
+
+<div class="card" data-aos="fade-up">
+    <div class="card-body p-0">
+        {% if profissionais %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">#</th>
+                        <th>Profissional</th>
+                        <th>Especialidade</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for profissional in profissionais %}
+                    <tr>
+                        <td class="ps-4 text-muted">#{{ profissional.id }}</td>
+                        <td class="fw-semibold">{{ profissional.pessoa }}</td>
+                        <td>{{ profissional.especialidade|default:"—" }}</td>
+                        <td>
+                            {% if profissional.ativo %}
+                            <span class="badge rounded-pill text-bg-success">Ativo</span>
+                            {% else %}
+                            <span class="badge rounded-pill text-bg-secondary">Inativo</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="d-inline-flex gap-2">
+                                <a href="{% url 'profissionais:edit_profissional' profissional.id %}" class="btn btn-sm btn-outline-light d-inline-flex align-items-center gap-1">
+                                    <i data-lucide="pencil" size="14"></i> Editar
+                                </a>
+                                <form action="{% url 'profissionais:delete_profissional' profissional.id %}" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este profissional?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1">
+                                        <i data-lucide="trash-2" size="14"></i> Excluir
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 px-3">
+            <div class="icon-box mx-auto mb-3">
+                <i data-lucide="badge-check"></i>
+            </div>
+            <h5 class="fw-bold mb-1">Nenhum profissional cadastrado</h5>
+            <p class="text-muted mb-3">Cadastre o primeiro profissional para vinculá-lo aos agendamentos do salão.</p>
+            <a href="{% url 'profissionais:add_profissional' %}" class="btn btn-primary d-inline-flex align-items-center gap-2">
+                <i data-lucide="plus" size="18"></i> Cadastrar Profissional
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock body %}
