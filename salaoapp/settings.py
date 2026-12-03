@@ -34,6 +34,8 @@ INSTALLED_APPS = [
     'profissionais.apps.ProfissionaisConfig',
     'pessoas.apps.PessoasConfig',
     'produtos.apps.ProdutosConfig',
+    'assinaturas.apps.AssinaturasConfig',
+    'escalas.apps.EscalasConfig',
 ]
 
 MIDDLEWARE = [

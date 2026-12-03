@@ -1,4 +1,3 @@
-
 from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
@@ -16,11 +15,13 @@ urlpatterns = [
     path('produtos/', include('produtos.urls', namespace='produtos')),
     path('clientes/', include('clientes.urls', namespace='clientes')),
     path('pessoas/', include('pessoas.urls', namespace='pessoas')),
+    path('assinaturas/', include('assinaturas.urls', namespace='assinaturas')),
 
     # Operacional
     path('avaliacoes/', include('avaliacoes.urls', namespace='avaliacoes')),
+    path('profissionais/', include('profissionais.urls', namespace='profissionais')),
+    path('escalas/', include('escalas.urls', namespace='escalas')),
     path('agendamentos/', include('agendamentos.urls', namespace='agendamentos')),
     path('atendimentos/', include('atendimentos.urls', namespace='atendimentos')),
     path('pagamentos/', include('pagamentos.urls', namespace='pagamentos')),
-    path('profissionais/', include('profissionais.urls', namespace='profissionais')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
